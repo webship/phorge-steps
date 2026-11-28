@@ -153,6 +153,8 @@ tasks = [
 ]
 print(json.dumps({"project": "Webship site", "tasks": tasks}))
 PYEOF
+# The sample tasks' search index at once, in this process: the daemons would write it a moment later.
+in_phorge "./bin/search index --type task" > /dev/null
 site list < /dev/null
 echo "Phorge's daemons: $(in_phorge './bin/phd status' 2>/dev/null | grep -c 'phd-daemon' || true) running."
 
