@@ -594,7 +594,10 @@ async function pickToken(world, scope, text, only = false) {
 async function submitComment(world) {
   const page = world.page;
   const form = commentForm(world);
-  const posted = () => page.waitForResponse((r) => r.request().method() === 'POST' && /\/comment\/?(\?|$)/.test(r.url()), { timeout: budget(world) * 2 });
+  // The form's own answer, not one of the previews it asks for as actions are added and words typed (the same address,
+  // with __preview__=1): a preview's answer is no sign that the change was made.
+  const posted = () => page.waitForResponse((r) => r.request().method() === 'POST' && /\/comment\/?(\?|$)/.test(r.url())
+    && !/(^|&)__preview__=1(&|$)/.test(r.request().postData() || ''), { timeout: budget(world) * 2 });
   let answer = posted();
   await actOrExplain('submit the comment form', 'Set Sail for Adventure', async () => {
     await form.locator('button[type="submit"]').filter({ hasText: /Set Sail for Adventure/i }).first().click({ timeout: budget(world) });
