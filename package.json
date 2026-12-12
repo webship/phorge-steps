@@ -1,6 +1,6 @@
 {
   "name": "@webship-js/phorge-steps",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Cucumber step definitions for Phorge, the open-source software development platform, a pack for webship-js (Playwright and Cucumber): logging in and out, a new task, one task with its comments, status, priority, assignee, project tags and subscribers, a project's workboard and its columns, the task lists and the search, and what a reader or someone outside a project may not do.",
   "main": "tests/step-definitions/phorge-helpers.js",
   "files": [
@@ -37,6 +37,10 @@
     "e2e-testing"
   ],
   "author": "Webship.co",
+  "funding": {
+    "type": "individual",
+    "url": "https://webship.co/sponsor"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",
