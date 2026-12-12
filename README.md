@@ -257,6 +257,10 @@ that cannot fail proves nothing.
 The logo is Phorge's own, the picture of its organisation on GitHub (github.com/phorgeit), unmodified. The name and the
 mark are Phorge's. It names the platform the pack tests.
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 MIT (see `LICENSE`). Phorge itself is Apache-2.0: the pack drives a running site and carries none of its code.
