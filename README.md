@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/phorge-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/phorge-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/phorge-steps) · [GitHub](https://github.com/webship/phorge-steps) · [Issues](https://github.com/webship/phorge-steps/issues) · [Releases](https://github.com/webship/phorge-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/phorge-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing Phorge, the open-source software development platform, with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation harness built on Playwright and
 Cucumber-js. The pack covers what a task goes through:
@@ -133,6 +137,16 @@ npx cucumber-js tests/features/tasks.feature      # one feature
 CUCUMBER_TAGS=@lists npx cucumber-js              # one tag
 ```
 
+## Install
+
+```bash
+npm install --save-dev webship-js @webship-js/phorge-steps
+```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-phorge`](https://webship.co/docs/webship-workspace/1.0.x/plugins/phorge) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-phorge#install).
+
 ## Steps
 
 ### Test content
@@ -204,6 +218,19 @@ own step only.
 - A page an account may not see makes the browser log the refused page: give those scenarios `@js-off`.
 - The search reads the site's search index, which Phorge's daemons write a moment after a task is made or changed:
   search for a task that was there before the run, or keep the daemons running.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Phorge (the build makes them with its own tools).
+
+| User | Role in Phorge | What they can do |
+| --- | --- | --- |
+| `owner` | project member (managing) | Edits project and tasks |
+| `member` | project member | Edits tasks |
+| `reader` | user (not member) | Reads public tasks |
+| `stranger` | user (not member) | Refused members-only task |
+
+Roles as Phorge documents them: https://we.phorge.it/book/phorge/article/projects/
 
 ## Test users
 
